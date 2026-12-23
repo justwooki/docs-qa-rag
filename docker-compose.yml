@@ -5,6 +5,8 @@ services:
     env_file: .env
     volumes:
       - pgdata:/var/lib/postgresql/data
+      # SQL files in db/ run only on first startup (empty volume)
+      - ./db:/docker-entrypoint-initdb.d:ro
 
   app:
     build: .
